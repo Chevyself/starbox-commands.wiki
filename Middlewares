@@ -1,0 +1,84 @@
+Middlewares are used to prevent a command from executing and/or handling results. Middlewares are registered in the `CommandManager`, you could register them as global which means that every command will use it unless you specify otherwise.
+
+Each module has on its `CommandManager` the method `#addDefaultMiddlewares()` which adds the default middlewares for that module.
+
+# Creating a Middleware
+
+To create a middleware you need to create a class that implements the `Middleware` interface.
+
+Example:
+```java
+public class MyMiddleware implements Middleware<CommandContext> {
+    
+}
+```
+
+The interface has default methods so you only need to override the methods you want to use.
+
+## Before the command
+
+The method to run before the command returns `Optional`, this means that if you return `Optional.empty()` the command will be executed, if you return `Optional.of(result)` the command will not be executed and the result will be handled.
+
+Example:
+```java
+@Override
+public Optional<? extends StarboxResult> next(CommandContext context) {
+    return Optional.empty();
+}
+```
+
+## After the command
+
+This will only handle the result of the command, the use given in all modules is displaying the result to the sender.
+
+Example:
+```java
+@Override
+public void next(CommandContext context, StarboxResult result) {
+    context.getSender().sendMessage(result.getMessage());
+}
+```
+
+# Including and excluding Middlewares
+
+Every `@Comamnd` annotation has the fields `include` and `exclude` which are used to specify which middlewares should be used for the command. The `include` field is used to specify which middlewares should be used (if the middleware is global there is no need to add it to the field), the `exclude` field is used to specify which global middlewares should not be used.
+
+For the example we will use `Bukkit` and its `PermissionMiddleware` and `ResultHandlingMiddleware`.
+
+Example:
+```java
+CommandManager manager = ...;
+manager.addGlobalMiddleware(new ResultHandlingMiddleware());
+manager.addMiddleware(new PermissionMiddleware());
+```
+
+## Including
+
+First we will include the `PermissionMiddleware` for the command `test`,  this means that before running the command it will check whether the sender has the permission `test.permission` or not.
+
+Example:
+```java
+@Command(
+    aliases = "test",
+    include = PermissionMiddleware.class,
+    permission = "test.permission"
+)
+public void text(CommandContext context) {
+    // Logic
+}
+```
+
+## Excluding
+
+We do not want the command `test` to use the `ResultHandlingMiddleware` so we will exclude it, this means that the result of the command will not be displayed to the sender.
+
+Example:
+```java
+@Command(
+    aliases = "test",
+    exclude = ResultHandlingMiddleware.class
+)
+public Result text(CommandContext context) {
+    Result.of("Hello World");
+}
+```
