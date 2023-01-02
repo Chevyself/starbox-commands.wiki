@@ -4,7 +4,7 @@ To make this project very customizable, many of the messages are not hardcoded, 
 * Bungee -> BungeeMessagesProvider
 * JDA -> JDAMessagesProvider
 
-For the next example we will use the `BooleanProvider` you can learn more about providers in the [Providers Registry](#Providers-Registry) section.
+For the next example we will use the `BooleanProvider` you can learn more about providers in the [Providers Registry](/Providers-Registry) section.
 
 When the `String` does not match a boolean we will tell the user using `MessagesProvider#invalidBoolean`:
 
