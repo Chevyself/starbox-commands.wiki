@@ -1,3 +1,0 @@
-Welcome to the starbox-commands wiki!
-
-Index will go here...
