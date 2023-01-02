@@ -11,19 +11,14 @@ ProvidersRegistry<> registry = new ProvidersRegistry<>();
 
 If you need the default providers you need to pass the `MessagesProvider` in the constructor. You must use the `ProvidersRegistry` of each module to have its individual [default providers](#What-provider-includes-each-module?):
 
-Bukkit example:
+Example:
 ```java
-ProvidersRegistry<> providersRegistry = new BukkitProvidersRegistry(messagesProvider);
-```
-
-Bungee example:
-```java
-ProvidersRegistry<> providersRegistry = new BungeeProvidersRegistry(messagesProvider);
-```
-
-JDA example:
-```java
-ProvidersRegistry<> providersRegistry = new JDAProvidersRegistry(messagesProvider);
+// Bukkit
+ProvidersRegistry<> registry = new BukkitProvidersRegistry(messagesProvider);
+// Bungee
+ProvidersRegistry<> registry = new BungeeProvidersRegistry(messagesProvider);
+// JDA
+ProvidersRegistry<> registry = new JDAProvidersRegistry(messagesProvider);
 ```
 
 # Add your own providers 
