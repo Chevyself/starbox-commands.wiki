@@ -98,6 +98,17 @@ public void testCommand(CommandSender sender) {
 
 When a command has the `@Parent` annotation it means that it is a parent command, it will be used to group other commands, the grouped commands are the ones that are declared in the same class. This annotation does not have fields. If there's two methods with the annotation the first one will be used.
 
+Example:
+```java
+@Command(
+    ...
+)
+@Parent
+public void testCommand() {
+    // Logic
+}
+```
+
 # Parsing the command
 
 You can parse the command with the command manager:
@@ -131,3 +142,26 @@ commandManager.parseAndRegister(new MyCommands());
 // Many commands
 commandManager.parseAndRegister(new MyCommands(), new MyOtherCommands());
 ```
+
+# Returns
+
+You can either return `void` or `StarboxResult`. This is useful if you want to return a message to the sender, when you return void the result is handled as null.
+
+If you would return a message in a `Bukkit` command:
+
+Example:
+```java
+@Command(
+    ...
+)
+public BukkitResult testCommand() {
+    return Result.of("This is a message");
+}
+```
+
+# Tab complete
+
+In `Bukkit` and `Bungee` commands have a tab complete method, this is used to suggest the arguments of the command, the suggestions are provided using reflection with the help of the `ArgumentProvider`(s), you can implement your own tab complete suggestions using:
+
+* Bukkit -> BukkitArgumentProvider
+* Bungee -> BungeeArgumentProvider
